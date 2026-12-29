@@ -31,6 +31,9 @@
                     <p class="mt-1">To change them later, use this link (bookmark it, or it's in your invitation email):</p>
                     <p class="mt-1 break-all font-mono text-xs">{{ $personalUrl }}</p>
                 @endif
+                @if ($confirmationPending)
+                    <p class="mt-1">To start getting notifications, open the confirmation link we emailed you.</p>
+                @endif
             </div>
         @endif
 
@@ -97,6 +100,11 @@
                 </div>
                 <p class="mt-2 text-xs text-zinc-500">Any time you leave unanswered counts as "No".</p>
             </div>
+
+            <label class="flex items-center gap-2 text-sm">
+                <input type="checkbox" wire:model="notifyOnResponse" class="h-4 w-4 rounded border-zinc-300">
+                Email me when someone else responds
+            </label>
 
             <button type="submit" wire:loading.attr="disabled"
                     class="w-full rounded-md bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-700 disabled:opacity-60 sm:w-auto">

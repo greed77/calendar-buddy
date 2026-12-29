@@ -30,6 +30,9 @@ class CreatePoll extends Component
 
     public int $duration = 60;
 
+    /** Email the creator each time someone answers. */
+    public bool $notifyOnResponse = true;
+
     /** Creator's timezone; the grid is drawn in it. Detected from the browser. */
     public string $timezone = 'UTC';
 
@@ -134,6 +137,7 @@ class CreatePoll extends Component
                 'location' => $this->location ?: null,
                 'duration_minutes' => $this->duration,
                 'timezone' => $this->timezone,
+                'notify_on_response' => $this->notifyOnResponse,
             ]);
 
             $poll->slots()->createMany($starts->map(fn (CarbonImmutable $start) => [

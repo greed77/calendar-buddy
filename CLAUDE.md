@@ -40,6 +40,11 @@ docker compose exec app composer require <pkg>   # add a package (must run in th
   - `ManagePoll` (`/polls/{poll}`, owner only): share link, email invites, results grid, and "Pick", which finalizes the poll and creates the Google event with `sendUpdates=all`.
   - `VotePoll` (`/p/{poll}/{token?}`, public): name/email and yes / if-need-be / no answers. Unanswered times are saved as "no".
 - `app/Mail/PollInvitation.php`: queued markdown mail with the participant's personal link. Replies go to the organizer.
+- Response notifications, queued by `VotePoll` on someone's first answer only (later edits notify nobody):
+  - `app/Mail/PollResponseReceived.php`: to the creator, with the responder's name. `polls.notify_on_response`, on by default.
+  - `app/Mail/PollActivity.php`: to voters who opted in (`participants.notify_on_response`). **Never put names in it**; voters don't see who answered.
+  - `app/Mail/ConfirmPollNotifications.php`: walk-up voters confirm their address first (`notifications_confirmed_at`). Invitees and signed-in users answering with their own address skip this. It goes to an unproven address, so never include the personal link.
+  - `PollNotificationController`: the signed confirm and stop links. A GET only shows a button, because mail scanners open links.
 - Rules for voting:
   - A walk-up voter's token is kept in the session. An invitee's email is locked.
   - Voters only see tallies, not other people's names.
@@ -67,6 +72,7 @@ docker compose exec app composer require <pkg>   # add a package (must run in th
   - Dev turns off all the image's `AUTORUN_LARAVEL_*_CACHE` steps for the same reason. If tests ever trip the guard, run `php artisan optimize:clear`.
 - **Bind-mount permissions:** the app runs as `www-data` (UID 33), which may not own the files in the mounted project folder. If the container can't write to `storage/` or `bootstrap/cache`, fix it once with `docker compose run --rm --no-deps --user root -e AUTORUN_ENABLED=false app chmod -R a+rwX storage bootstrap/cache`.
 - **Shell quoting:** when writing PHP files from a shell, heredocs containing apostrophes can break quoting. Use a file-writing or editing tool for PHP files instead.
+- **Markdown mail doesn't escape Markdown in `{{ }}`.** Text typed on the public page, such as a voter's name, could add links. Put it inside an HTML block like `<p>`, as `mail/poll-response-received.blade.php` does.
 
 ## Conventions
 

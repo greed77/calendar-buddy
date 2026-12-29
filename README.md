@@ -76,7 +76,7 @@ If you aren't a Workspace admin, or want to try the app before involving IT, you
 
 1. **Create a poll.** Sign in, click **New poll**, give it a title and meeting length, and click times on the week grid. Times you're already busy show in amber.
 2. **Invite people.** On the poll's page, copy the share link, or enter email addresses so each person gets a personal invitation.
-3. **Collect answers.** Each person answers *Yes*, *If need be* or *No* for each time, shown in their own timezone. They only see vote totals, not each other's names.
+3. **Collect answers.** Each person answers *Yes*, *If need be* or *No* for each time, shown in their own timezone. They only see vote totals, not each other's names. You get an email when someone answers, unless you turn that off on the poll's page. People answering can also ask for an email when others respond; it doesn't say who.
 4. **Pick the time.** The results grid shows everyone's answers and highlights the most popular time. Click **Pick** under the time you want. The event goes on your Google Calendar, and Google emails the invites. To change or cancel the meeting later, use Google Calendar.
 
 ## Settings

@@ -29,6 +29,9 @@ class ManagePoll extends Component
     /** Email addresses to invite, separated by commas, spaces or new lines. */
     public string $invitees = '';
 
+    /** Email the creator each time someone answers. */
+    public bool $notifyOnResponse = true;
+
     public ?string $notice = null;
 
     public ?string $problem = null;
@@ -38,6 +41,12 @@ class ManagePoll extends Component
         abort_unless($poll->user_id === auth()->id(), 404);
 
         $this->poll = $poll;
+        $this->notifyOnResponse = $poll->notify_on_response;
+    }
+
+    public function updatedNotifyOnResponse(): void
+    {
+        $this->poll->update(['notify_on_response' => $this->notifyOnResponse]);
     }
 
     public function invite(): void

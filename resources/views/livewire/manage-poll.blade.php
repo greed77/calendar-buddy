@@ -70,6 +70,13 @@
                 </button>
             </form>
         </div>
+
+        <div class="mt-4">
+            <label class="flex items-center gap-2 text-sm">
+                <input type="checkbox" wire:model.live="notifyOnResponse" class="h-4 w-4 rounded border-zinc-300">
+                Email me when someone responds
+            </label>
+        </div>
     @endif
 
     {{-- Results --}}

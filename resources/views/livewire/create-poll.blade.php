@@ -51,6 +51,11 @@
                 </ul>
             </div>
 
+            <label class="flex items-center gap-2 text-sm">
+                <input type="checkbox" wire:model="notifyOnResponse" class="h-4 w-4 rounded border-zinc-300">
+                Email me when someone responds
+            </label>
+
             <button type="submit" class="w-full rounded-md bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-700">
                 Create poll
             </button>

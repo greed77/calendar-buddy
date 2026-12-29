@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['title', 'description', 'location', 'duration_minutes', 'timezone', 'status'])]
+#[Fillable(['title', 'description', 'location', 'duration_minutes', 'timezone', 'status', 'notify_on_response'])]
 class Poll extends Model
 {
     use HasUlids;
@@ -16,6 +16,17 @@ class Poll extends Model
     public const STATUS_OPEN = 'open';
     public const STATUS_FINALIZED = 'finalized';
     public const STATUS_CLOSED = 'closed';
+
+    protected $attributes = [
+        'notify_on_response' => true,
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'notify_on_response' => 'boolean',
+        ];
+    }
 
     /** Only public_id is a ULID; the primary key stays an auto-increment integer. */
     public function uniqueIds(): array

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\PollController;
+use App\Http\Controllers\PollNotificationController;
 use App\Livewire\CreatePoll;
 use App\Livewire\ManagePoll;
 use App\Livewire\VotePoll;
@@ -26,3 +27,9 @@ Route::middleware('auth')->group(function () {
 
 // Public voting page: no login. {token} identifies an invited or returning participant.
 Route::livewire('/p/{poll}/{token?}', VotePoll::class)->name('polls.vote');
+
+// Links in notification emails: no login, protected by the signature.
+Route::middleware('signed:relative')->group(function () {
+    Route::match(['get', 'post'], '/notifications/{participant}/confirm', [PollNotificationController::class, 'confirm'])->name('notifications.confirm');
+    Route::match(['get', 'post'], '/notifications/{participant}/stop', [PollNotificationController::class, 'stop'])->name('notifications.stop');
+});
